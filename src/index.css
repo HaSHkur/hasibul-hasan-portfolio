@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "VT323", monospace;
+  --font-mono: "Space Mono", monospace;
+  
+  --color-retro-primary: #6366f1; /* Indigo 500 */
+  --color-retro-success: #10b981; /* Emerald 500 */
+  --color-retro-warning: #f59e0b; /* Amber 500 */
+  --color-retro-danger: #ef4444; /* Red 500 */
+  --color-bg-dark: #0a0a0c;
+  --color-bg-light: #f4f4f5;
+}
+
+@layer base {
+  body {
+    @apply transition-colors duration-300 antialiased font-mono;
+  }
+}
+
+.pixel-grid {
+  background-image: radial-gradient(var(--color-retro-primary) 0.5px, transparent 0.5px);
+  background-size: 8px 8px;
+}
+
+.pixel-border-heavy {
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  box-shadow: 8px 8px 0px 0px rgba(99, 102, 241, 0.15);
+}
+
+.retro-shadow-sm {
+  box-shadow: 4px 4px 0px black;
+}
+
+.scanline {
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.1) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+.shadow-glow-indigo {
+  text-shadow: 0 0 15px rgba(99, 102, 241, 0.8);
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+.glitch-hover:hover {
+  animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+}
